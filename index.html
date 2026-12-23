@@ -3,44 +3,68 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>祈禱室清潔照片上傳</title>
+  <title>祈禱室清潔紀錄與照片上傳</title>
   <script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
   <style>
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
       max-width: 480px;
-      margin: 24px auto;
-      padding: 0 16px;
+      margin: 20px auto;
+      padding: 0 16px 28px;
       color: #222;
-      background: #fafafa;
+      background: #f4f6f9;
     }
     .card {
       background: #fff;
       border: 1px solid #e5e7eb;
-      border-radius: 12px;
+      border-radius: 14px;
       padding: 18px;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    }
+    .header-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: #6b7280;
+      margin-bottom: 4px;
+    }
+    .org-badge {
+      background: #e6f4ea;
+      color: #137333;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 600;
     }
     h3 {
-      margin: 0 0 12px;
+      margin: 0 0 14px;
       font-size: 20px;
+      color: #111827;
     }
     #userInfo {
       font-size: 14px;
-      color: #4b5563;
+      color: #374151;
       margin-bottom: 16px;
-      padding: 8px 12px;
+      padding: 10px 12px;
       background: #f3f4f6;
-      border-radius: 8px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
     .field {
-      margin-bottom: 16px;
+      margin-bottom: 18px;
     }
     label.title {
       display: block;
       margin-bottom: 8px;
       font-weight: 600;
       font-size: 15px;
+      color: #1f2937;
+    }
+    .required-mark {
+      color: #dc2626;
+      margin-left: 2px;
     }
     .radio-group {
       display: flex;
@@ -52,17 +76,51 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 10px 12px;
+      padding: 11px 12px;
       border: 1px solid #d1d5db;
-      border-radius: 8px;
+      border-radius: 10px;
       cursor: pointer;
       user-select: none;
       font-size: 15px;
       transition: all 0.15s ease;
+      background: #fff;
     }
     .radio-option:has(input:checked) {
       border-color: #06c755;
       background: #ecfdf3;
+      font-weight: 600;
+      color: #065f46;
+    }
+    .checklist-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+    .check-option {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px;
+      border: 1px solid #d1d5db;
+      border-radius: 10px;
+      cursor: pointer;
+      user-select: none;
+      font-size: 14px;
+      line-height: 1.3;
+      background: #fff;
+      transition: all 0.15s ease;
+    }
+    .check-option input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: #06c755;
+      flex-shrink: 0;
+      margin: 0;
+    }
+    .check-option:has(input:checked) {
+      border-color: #06c755;
+      background: #ecfdf3;
+      color: #065f46;
       font-weight: 600;
     }
     .photo-actions {
@@ -71,23 +129,23 @@
     }
     .btn-secondary {
       flex: 1;
-      padding: 10px 12px;
+      padding: 11px 12px;
       font-size: 14px;
       font-weight: 600;
       color: #1f2937;
-      background: #f3f4f6;
-      border: 1px solid #d1d5db;
-      border-radius: 8px;
+      background: #f9fafb;
+      border: 1px dashed #9ca3af;
+      border-radius: 10px;
       cursor: pointer;
     }
     .btn-clear {
-      padding: 10px 12px;
+      padding: 11px 14px;
       font-size: 14px;
       font-weight: 600;
       color: #b91c1c;
       background: #fef2f2;
       border: 1px solid #fecaca;
-      border-radius: 8px;
+      border-radius: 10px;
       cursor: pointer;
     }
     input[type="text"] {
@@ -96,7 +154,7 @@
       font-size: 15px;
       padding: 10px 12px;
       border: 1px solid #d1d5db;
-      border-radius: 8px;
+      border-radius: 10px;
     }
     #previewGrid {
       display: grid;
@@ -106,20 +164,20 @@
     }
     #previewGrid img {
       width: 100%;
-      height: 140px;
+      height: 135px;
       object-fit: cover;
       border-radius: 8px;
       border: 1px solid #e5e7eb;
     }
     #submitBtn {
       width: 100%;
-      padding: 12px;
+      padding: 13px;
       font-size: 16px;
       font-weight: 600;
       color: #fff;
       background: #06c755;
       border: none;
-      border-radius: 8px;
+      border-radius: 10px;
       cursor: pointer;
     }
     #submitBtn:disabled {
@@ -137,11 +195,15 @@
 </head>
 <body>
   <div class="card">
-    <h3>祈禱室清潔照片上傳</h3>
+    <div class="header-meta">
+      <span>崑山科技大學</span>
+      <span class="org-badge">總務處</span>
+    </div>
+    <h3>祈禱室清潔紀錄與照片上傳</h3>
     <div id="userInfo">正在連線 LINE...</div>
 
     <div class="field">
-      <label class="title">選擇祈禱室（必填）</label>
+      <label class="title">選擇祈禱室<span class="required-mark">*</span></label>
       <div class="radio-group">
         <label class="radio-option">
           <input type="radio" name="roomType" value="男祈禱室" />
@@ -155,10 +217,56 @@
     </div>
 
     <div class="field">
-      <label class="title">選擇或拍攝照片（可多次累加，必填）</label>
+      <label class="title">清潔檢核項目（請勾選完成事項）<span class="required-mark">*</span></label>
+      <div class="checklist-grid">
+        <label class="check-option">
+          <input type="checkbox" name="checkItem" value="地板打掃" />
+          <span>地板打掃</span>
+        </label>
+        <label class="check-option">
+          <input type="checkbox" name="checkItem" value="地板拖地" />
+          <span>地板拖地</span>
+        </label>
+        <label class="check-option">
+          <input type="checkbox" name="checkItem" value="置物櫃清潔" />
+          <span>置物櫃清潔</span>
+        </label>
+        <label class="check-option">
+          <input type="checkbox" name="checkItem" value="鞋櫃清潔" />
+          <span>鞋櫃清潔</span>
+        </label>
+        <label class="check-option">
+          <input type="checkbox" name="checkItem" value="窗台清潔" />
+          <span>窗台清潔</span>
+        </label>
+        <label class="check-option">
+          <input type="checkbox" name="checkItem" value="禮拜墊整理" />
+          <span>禮拜墊整理</span>
+        </label>
+        <label class="check-option">
+          <input type="checkbox" name="checkItem" value="垃圾清運" />
+          <span>垃圾清運</span>
+        </label>
+        <label class="check-option">
+          <input type="checkbox" name="checkItem" value="桌面清潔" />
+          <span>桌面清潔</span>
+        </label>
+        <label class="check-option">
+          <input type="checkbox" name="checkItem" value="椅子清潔" />
+          <span>椅子清潔</span>
+        </label>
+        <label class="check-option">
+          <input type="checkbox" name="checkItem" value="盆栽清潔" />
+          <span>盆栽清潔</span>
+        </label>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="title">選擇或拍攝照片（可多次累加）<span class="required-mark">*</span></label>
       <input id="photoInput" type="file" accept="image/*" multiple style="display:none" />
       <div class="photo-actions">
-        <button type="button" id="addPhotoBtn" class="btn-secondary">+ 新增照片</button>
+        <button type="button" id="addPhotoBtn" class="btn-secondary">+ 新增／拍攝照片</button>
         <button type="button" id="clearPhotoBtn" class="btn-clear" style="display:none">清空重選</button>
       </div>
       <div id="previewGrid"></div>
@@ -166,7 +274,7 @@
 
     <div class="field">
       <label class="title" for="noteInput">備註（選填）</label>
-      <input id="noteInput" type="text" placeholder="例如：地板清潔、垃圾清運完成" />
+      <input id="noteInput" type="text" placeholder="例如：已補充衛生紙、無異味" />
     </div>
 
     <button id="submitBtn" disabled>送出上傳</button>
@@ -194,6 +302,11 @@
     function getSelectedRoom() {
       const checked = document.querySelector('input[name="roomType"]:checked');
       return checked ? checked.value : '';
+    }
+
+    function getCheckedItems() {
+      return Array.from(document.querySelectorAll('input[name="checkItem"]:checked'))
+        .map((el) => el.value);
     }
 
     function compressImage(file, maxWidth = 1600, quality = 0.8) {
@@ -259,7 +372,7 @@
           compressedImages.push(base64);
         }
         renderPreviews();
-        status.textContent = `目前已累積 ${compressedImages.length} 張照片（可繼續按「+ 新增照片」）。`;
+        status.textContent = `目前已累積 ${compressedImages.length} 張照片（可繼續按「+ 新增／拍攝照片」）。`;
       } catch (err) {
         status.textContent = '照片處理失敗：' + err.message;
       }
@@ -269,16 +382,25 @@
       const btn = document.getElementById('submitBtn');
       const status = document.getElementById('status');
       const roomType = getSelectedRoom();
-      const note = document.getElementById('noteInput').value.trim();
+      const checkedItems = getCheckedItems();
+      const rawNote = document.getElementById('noteInput').value.trim();
 
       if (!roomType) {
         status.textContent = '請先選擇「男祈禱室」或「女祈禱室」。';
+        return;
+      }
+      if (checkedItems.length === 0) {
+        status.textContent = '請至少勾選一項「清潔檢核項目」。';
         return;
       }
       if (compressedImages.length === 0) {
         status.textContent = '請先選擇至少一張照片。';
         return;
       }
+
+      const combinedNote = rawNote
+        ? `檢核項目：${checkedItems.join('、')}｜備註：${rawNote}`
+        : `檢核項目：${checkedItems.join('、')}`;
 
       btn.disabled = true;
       status.textContent = '';
@@ -298,7 +420,8 @@
               roomType,
               userId: profile.userId,
               userName: profile.displayName,
-              note,
+              note: combinedNote,
+              checkItems: checkedItems,
               photoIndex: i + 1,
               photoTotal: compressedImages.length,
               imageBase64: compressedImages[i]
@@ -313,11 +436,11 @@
           if (result.realName) lastPerson = result.realName;
         }
 
-        status.textContent = `${roomType} 共 ${successCount} 張照片已記錄（人員：${lastPerson}）`;
+        status.textContent = `${roomType} 共 ${successCount} 張照片已記錄（人員：${lastPerson}）\n已檢核：${checkedItems.join('、')}`;
         compressedImages = [];
         renderPreviews();
         document.getElementById('noteInput').value = '';
-        document.querySelectorAll('input[name="roomType"]').forEach((el) => {
+        document.querySelectorAll('input[name="roomType"], input[name="checkItem"]').forEach((el) => {
           el.checked = false;
         });
       } catch (err) {
