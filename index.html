@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>祈禱室清潔紀錄與照片上傳</title>
+  <title>祈禱室清潔紀錄與設備檢修</title>
   <script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
   <style>
     body {
@@ -67,23 +67,28 @@
       margin-left: 2px;
     }
     .radio-group {
-      display: flex;
-      gap: 12px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
     }
     .radio-option {
-      flex: 1;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      padding: 11px 12px;
+      gap: 4px;
+      padding: 11px 6px;
       border: 1px solid #d1d5db;
       border-radius: 10px;
       cursor: pointer;
       user-select: none;
-      font-size: 15px;
+      font-size: 14px;
       transition: all 0.15s ease;
       background: #fff;
+      text-align: center;
+    }
+    .radio-option input[type="radio"] {
+      margin: 0;
+      accent-color: #06c755;
     }
     .radio-option:has(input:checked) {
       border-color: #06c755;
@@ -199,11 +204,11 @@
       <span>崑山科技大學</span>
       <span class="org-badge">總務處</span>
     </div>
-    <h3>祈禱室清潔紀錄與照片上傳</h3>
+    <h3>祈禱室清潔紀錄與設備檢修</h3>
     <div id="userInfo">正在連線 LINE...</div>
 
     <div class="field">
-      <label class="title">選擇祈禱室<span class="required-mark">*</span></label>
+      <label class="title">選擇項目<span class="required-mark">*</span></label>
       <div class="radio-group">
         <label class="radio-option">
           <input type="radio" name="roomType" value="男祈禱室" />
@@ -213,10 +218,14 @@
           <input type="radio" name="roomType" value="女祈禱室" />
           <span>女祈禱室</span>
         </label>
+        <label class="radio-option">
+          <input type="radio" name="roomType" value="設備檢修" />
+          <span>設備檢修</span>
+        </label>
       </div>
     </div>
 
-    <div class="field">
+    <div class="field" id="checklistField">
       <label class="title">清潔檢核項目（請勾選完成事項）<span class="required-mark">*</span></label>
       <div class="checklist-grid">
         <label class="check-option">
@@ -309,6 +318,26 @@
         .map((el) => el.value);
     }
 
+    // 切換選項時，自動顯示／隱藏清潔檢核項目，並調整備註提示文字
+    document.querySelectorAll('input[name="roomType"]').forEach((radio) => {
+      radio.addEventListener('change', () => {
+        const roomType = getSelectedRoom();
+        const checklistField = document.getElementById('checklistField');
+        const noteInput = document.getElementById('noteInput');
+
+        if (roomType === '設備檢修') {
+          checklistField.style.display = 'none';
+          document.querySelectorAll('input[name="checkItem"]').forEach((el) => {
+            el.checked = false;
+          });
+          noteInput.placeholder = '例如：冷氣不冷、燈管閃爍、門鎖鬆動';
+        } else {
+          checklistField.style.display = 'block';
+          noteInput.placeholder = '例如：已補充衛生紙、無異味';
+        }
+      });
+    });
+
     function compressImage(file, maxWidth = 1600, quality = 0.8) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
@@ -382,14 +411,14 @@
       const btn = document.getElementById('submitBtn');
       const status = document.getElementById('status');
       const roomType = getSelectedRoom();
-      const checkedItems = getCheckedItems();
+      const checkedItems = roomType === '設備檢修' ? [] : getCheckedItems();
       const rawNote = document.getElementById('noteInput').value.trim();
 
       if (!roomType) {
-        status.textContent = '請先選擇「男祈禱室」或「女祈禱室」。';
+        status.textContent = '請先選擇「男祈禱室」、「女祈禱室」或「設備檢修」。';
         return;
       }
-      if (checkedItems.length === 0) {
+      if (roomType !== '設備檢修' && checkedItems.length === 0) {
         status.textContent = '請至少勾選一項「清潔檢核項目」。';
         return;
       }
@@ -397,10 +426,6 @@
         status.textContent = '請先選擇至少一張照片。';
         return;
       }
-
-      const combinedNote = rawNote
-        ? `檢核項目：${checkedItems.join('、')}｜備註：${rawNote}`
-        : `檢核項目：${checkedItems.join('、')}`;
 
       btn.disabled = true;
       status.textContent = '';
@@ -420,7 +445,7 @@
               roomType,
               userId: profile.userId,
               userName: profile.displayName,
-              note: combinedNote,
+              note: rawNote,
               checkItems: checkedItems,
               photoIndex: i + 1,
               photoTotal: compressedImages.length,
@@ -436,10 +461,16 @@
           if (result.realName) lastPerson = result.realName;
         }
 
-        status.textContent = `${roomType} 共 ${successCount} 張照片已記錄（人員：${lastPerson}）\n已檢核：${checkedItems.join('、')}`;
+        const doneMsg = roomType === '設備檢修'
+          ? `設備檢修 共 ${successCount} 張照片已記錄（人員：${lastPerson}）`
+          : `${roomType} 共 ${successCount} 張照片已記錄（人員：${lastPerson}）\n已檢核：${checkedItems.join('、')}`;
+
+        status.textContent = doneMsg;
         compressedImages = [];
         renderPreviews();
         document.getElementById('noteInput').value = '';
+        document.getElementById('checklistField').style.display = 'block';
+        document.getElementById('noteInput').placeholder = '例如：已補充衛生紙、無異味';
         document.querySelectorAll('input[name="roomType"], input[name="checkItem"]').forEach((el) => {
           el.checked = false;
         });
