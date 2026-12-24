@@ -17,6 +17,13 @@
       padding: 16px 14px 28px;
       color: #1f2937;
       background: url('./bg-prayer.jpg') center center / cover no-repeat fixed;
+      transition: background-image 0.35s ease-in-out;
+    }
+    body.bg-clean {
+      background-image: url('./bg-clean.jpg');
+    }
+    body.bg-repair {
+      background-image: url('./bg-repair.jpg');
     }
     .card {
       width: 100%;
@@ -114,6 +121,15 @@
       background: rgba(220, 252, 231, 0.88);
       color: #14532d;
       box-shadow: 0 2px 8px rgba(22, 163, 74, 0.15);
+    }
+    .radio-option:has(input[value="設備檢修"]:checked) {
+      border-color: #ea580c;
+      background: rgba(255, 237, 213, 0.9);
+      color: #9a3412;
+      box-shadow: 0 2px 8px rgba(234, 88, 12, 0.15);
+    }
+    .radio-option:has(input[value="設備檢修"]:checked) input[type="radio"] {
+      accent-color: #ea580c;
     }
     .checklist-grid {
       display: grid;
@@ -355,11 +371,22 @@
         .map((el) => el.value);
     }
 
+    function updateBackground(roomType) {
+      document.body.classList.remove('bg-clean', 'bg-repair');
+      if (roomType === '設備檢修') {
+        document.body.classList.add('bg-repair');
+      } else if (roomType === '男祈禱室' || roomType === '女祈禱室') {
+        document.body.classList.add('bg-clean');
+      }
+    }
+
     document.querySelectorAll('input[name="roomType"]').forEach((radio) => {
       radio.addEventListener('change', () => {
         const roomType = getSelectedRoom();
         const checklistField = document.getElementById('checklistField');
         const noteInput = document.getElementById('noteInput');
+
+        updateBackground(roomType);
 
         if (roomType === '設備檢修') {
           checklistField.style.display = 'none';
@@ -510,6 +537,7 @@
         document.querySelectorAll('input[name="roomType"], input[name="checkItem"]').forEach((el) => {
           el.checked = false;
         });
+        updateBackground('');
       } catch (err) {
         status.textContent = `已成功上傳 ${successCount} / ${compressedImages.length} 張，但發生錯誤：${err.message}`;
       } finally {
