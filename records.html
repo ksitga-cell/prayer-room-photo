@@ -19,10 +19,10 @@
       margin: 0 auto;
     }
     .header {
-      background: rgba(255, 255, 255, 0.72);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border: 1px solid rgba(255, 255, 255, 0.75);
+      background: rgba(255, 255, 255, 0.25);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.65);
       border-radius: 18px;
       padding: 16px;
       margin-bottom: 12px;
@@ -33,9 +33,10 @@
       align-items: center;
       gap: 8px;
       font-size: 12px;
-      color: #374151;
-      font-weight: 600;
+      color: #1f2937;
+      font-weight: 700;
       margin-bottom: 6px;
+      text-shadow: 0 1px 4px rgba(255, 255, 255, 0.9);
     }
     .org-badge {
       background: #dcfce7;
@@ -43,6 +44,7 @@
       padding: 2px 9px;
       border-radius: 999px;
       font-weight: 700;
+      text-shadow: none;
     }
     .header-top {
       display: flex;
@@ -57,13 +59,14 @@
       font-weight: 800;
       color: #0f172a;
       letter-spacing: 0.3px;
+      text-shadow: 0 1px 6px rgba(255, 255, 255, 0.95);
     }
     .btn-refresh {
       padding: 7px 12px;
       font-size: 13px;
       font-weight: 700;
       color: #065f46;
-      background: rgba(220, 252, 231, 0.9);
+      background: rgba(220, 252, 231, 0.85);
       border: 1px solid #86efac;
       border-radius: 10px;
       cursor: pointer;
@@ -82,15 +85,15 @@
       width: 100%;
       padding: 9px 12px;
       font-size: 14px;
-      border: 1px solid rgba(209, 213, 219, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.85);
       border-radius: 10px;
-      background: rgba(255, 255, 255, 0.88);
+      background: rgba(255, 255, 255, 0.72);
       color: #1f2937;
       outline: none;
     }
     input[type="text"]:focus, select:focus {
       border-color: #16a34a;
-      background: #ffffff;
+      background: rgba(255, 255, 255, 0.92);
     }
     .summary {
       font-size: 13px;
@@ -100,10 +103,10 @@
       text-shadow: 0 1px 4px rgba(255, 255, 255, 0.95), 0 0 8px rgba(255, 255, 255, 0.9);
     }
     .record-card {
-      background: rgba(255, 255, 255, 0.68);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border: 1px solid rgba(255, 255, 255, 0.78);
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.65);
       border-radius: 18px;
       padding: 15px;
       margin-bottom: 14px;
@@ -116,26 +119,28 @@
       flex-wrap: wrap;
       gap: 6px;
       padding-bottom: 10px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.8);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.65);
       margin-bottom: 12px;
     }
     .record-date {
       font-size: 15.5px;
       font-weight: 800;
       color: #0f172a;
+      text-shadow: 0 1px 4px rgba(255, 255, 255, 0.95);
     }
     .record-time {
       font-size: 13px;
-      color: #475569;
+      color: #334155;
       margin-left: 6px;
-      font-weight: 500;
+      font-weight: 600;
+      text-shadow: 0 1px 4px rgba(255, 255, 255, 0.95);
     }
     .record-name {
       font-size: 13px;
       font-weight: 700;
       color: #1e293b;
-      background: rgba(241, 245, 249, 0.9);
-      border: 1px solid rgba(226, 232, 240, 0.9);
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.85);
       padding: 4px 12px;
       border-radius: 999px;
     }
@@ -143,34 +148,33 @@
       border-radius: 14px;
       padding: 11px 12px;
       margin-bottom: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.7);
-      backdrop-filter: blur(4px);
-      -webkit-backdrop-filter: blur(4px);
+      border: 1px solid rgba(255, 255, 255, 0.6);
     }
     .section:last-child {
       margin-bottom: 0;
     }
     .section-male {
-      background: rgba(224, 242, 254, 0.62);
-      border-color: rgba(125, 211, 252, 0.75);
+      background: rgba(224, 242, 254, 0.28);
+      border-color: rgba(125, 211, 252, 0.7);
     }
     .section-female {
-      background: rgba(252, 231, 243, 0.62);
-      border-color: rgba(249, 168, 212, 0.75);
+      background: rgba(252, 231, 243, 0.28);
+      border-color: rgba(249, 168, 212, 0.7);
     }
     .section-repair {
-      background: rgba(255, 237, 213, 0.65);
-      border-color: rgba(253, 186, 116, 0.8);
+      background: rgba(255, 237, 213, 0.32);
+      border-color: rgba(253, 186, 116, 0.75);
     }
     .section-note {
-      background: rgba(248, 250, 252, 0.72);
-      border-color: rgba(226, 232, 240, 0.85);
+      background: rgba(248, 250, 252, 0.32);
+      border-color: rgba(226, 232, 240, 0.75);
     }
     .section-title {
       font-size: 13.5px;
       font-weight: 800;
       margin-bottom: 8px;
       color: #374151;
+      text-shadow: 0 1px 4px rgba(255, 255, 255, 0.9);
     }
     .section-male .section-title { color: #0369a1; }
     .section-female .section-title { color: #be185d; }
@@ -186,7 +190,7 @@
       font-weight: 600;
       padding: 4px 10px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.9);
+      background: rgba(255, 255, 255, 0.65);
       border: 1px solid #d1d5db;
       color: #1f2937;
     }
@@ -208,7 +212,7 @@
       text-decoration: none;
       padding: 8px 12px;
       border-radius: 10px;
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.72);
       color: #111827;
       border: 1px solid #d1d5db;
       transition: transform 0.12s ease, background 0.15s ease;
@@ -221,9 +225,11 @@
     .section-repair .photo-link { color: #ea580c; border-color: #fdba74; }
     .note-text {
       font-size: 13.5px;
+      font-weight: 600;
       color: #1f2937;
       white-space: pre-line;
       line-height: 1.5;
+      text-shadow: 0 1px 4px rgba(255, 255, 255, 0.85);
     }
     .empty, .loading, .error {
       text-align: center;
@@ -231,13 +237,13 @@
       font-size: 14px;
       font-weight: 600;
       color: #334155;
-      background: rgba(255, 255, 255, 0.78);
+      background: rgba(255, 255, 255, 0.45);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
-      border: 1px solid rgba(255, 255, 255, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.7);
       border-radius: 16px;
     }
-    .error { color: #b91c1c; border-color: #fecaca; background: rgba(254, 242, 242, 0.88); }
+    .error { color: #b91c1c; border-color: #fecaca; background: rgba(254, 242, 242, 0.75); }
   </style>
 </head>
 <body>
