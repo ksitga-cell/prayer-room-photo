@@ -12,7 +12,21 @@
       min-height: 100vh;
       padding: 16px 14px 36px;
       color: #1f2937;
-      background: url('./bg.jpg') center center / cover no-repeat fixed;
+      background-color: #e5e7eb;
+    }
+    .bg-layer {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: -1;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      pointer-events: none;
+    }
+    .bg-layer.active {
+      opacity: 1;
     }
     .container {
       max-width: 640px;
@@ -247,6 +261,10 @@
   </style>
 </head>
 <body>
+  <img id="bgPrayer" class="bg-layer active" src="./bg-prayer.jpg" alt="" />
+  <img id="bgClean" class="bg-layer" src="./bg-clean.jpg" alt="" />
+  <img id="bgRepair" class="bg-layer" src="./bg-repair.jpg" alt="" />
+
   <div class="container">
     <div class="header">
       <div class="header-meta">
@@ -275,6 +293,20 @@
   <script>
     const GAS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbzI_55D28bG0QPD6CbkfBobVEtuaNc1NhHTGO7NFzTrDJpmK3QiU0DWN2qJRgBuBhoHrA/exec';
     let allRecords = [];
+
+    function updateBackground(type) {
+      document.getElementById('bgPrayer').classList.remove('active');
+      document.getElementById('bgClean').classList.remove('active');
+      document.getElementById('bgRepair').classList.remove('active');
+
+      if (type === 'repair') {
+        document.getElementById('bgRepair').classList.add('active');
+      } else if (type === 'male' || type === 'female') {
+        document.getElementById('bgClean').classList.add('active');
+      } else {
+        document.getElementById('bgPrayer').classList.add('active');
+      }
+    }
 
     function escapeHtml(str) {
       return String(str || '')
@@ -306,6 +338,8 @@
       const summary = document.getElementById('summaryText');
       const keyword = document.getElementById('searchInput').value.trim().toLowerCase();
       const type = document.getElementById('typeFilter').value;
+
+      updateBackground(type);
 
       const filtered = allRecords.filter((rec) => {
         const hasMale = (rec.male && rec.male.length > 0) || (rec.maleCheckItems && rec.maleCheckItems.length > 0);
@@ -345,7 +379,7 @@
 
         let sectionsHtml = '';
 
-        if (hasMale) {
+        if (hasMale && (type === 'all' || type === 'male')) {
           sectionsHtml += `
             <div class="section section-male">
               <div class="section-title">男祈禱室</div>
@@ -355,7 +389,7 @@
           `;
         }
 
-        if (hasFemale) {
+        if (hasFemale && (type === 'all' || type === 'female')) {
           sectionsHtml += `
             <div class="section section-female">
               <div class="section-title">女祈禱室</div>
@@ -365,7 +399,7 @@
           `;
         }
 
-        if (hasRepair) {
+        if (hasRepair && (type === 'all' || type === 'repair')) {
           sectionsHtml += `
             <div class="section section-repair">
               <div class="section-title">設備檢修</div>
