@@ -8,34 +8,41 @@
     * { box-sizing: border-box; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
-      max-width: 640px;
-      margin: 16px auto;
-      padding: 0 14px 32px;
+      margin: 0;
+      min-height: 100vh;
+      padding: 16px 14px 36px;
       color: #1f2937;
-      background: #f4f6f9;
+      background: url('./bg.jpg') center center / cover no-repeat fixed;
+    }
+    .container {
+      max-width: 640px;
+      margin: 0 auto;
     }
     .header {
-      background: #fff;
-      border: 1px solid #e5e7eb;
-      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      border-radius: 18px;
       padding: 16px;
       margin-bottom: 12px;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
     }
     .header-meta {
       display: flex;
       align-items: center;
       gap: 8px;
       font-size: 12px;
-      color: #6b7280;
-      margin-bottom: 4px;
+      color: #374151;
+      font-weight: 600;
+      margin-bottom: 6px;
     }
     .org-badge {
-      background: #e6f4ea;
-      color: #137333;
-      padding: 2px 8px;
+      background: #dcfce7;
+      color: #15803d;
+      padding: 2px 9px;
       border-radius: 999px;
-      font-weight: 600;
+      font-weight: 700;
     }
     .header-top {
       display: flex;
@@ -47,45 +54,60 @@
     h1 {
       margin: 0;
       font-size: 19px;
-      color: #111827;
+      font-weight: 800;
+      color: #0f172a;
+      letter-spacing: 0.3px;
     }
     .btn-refresh {
       padding: 7px 12px;
       font-size: 13px;
-      font-weight: 600;
+      font-weight: 700;
       color: #065f46;
-      background: #ecfdf3;
-      border: 1px solid #a7f3d0;
-      border-radius: 8px;
+      background: rgba(220, 252, 231, 0.9);
+      border: 1px solid #86efac;
+      border-radius: 10px;
       cursor: pointer;
       white-space: nowrap;
+      transition: transform 0.12s ease;
+    }
+    .btn-refresh:active {
+      transform: scale(0.96);
     }
     .filters {
       display: grid;
-      grid-template-columns: 1fr 120px;
+      grid-template-columns: 1fr 122px;
       gap: 8px;
     }
     input[type="text"], select {
       width: 100%;
-      padding: 9px 11px;
+      padding: 9px 12px;
       font-size: 14px;
-      border: 1px solid #d1d5db;
-      border-radius: 8px;
-      background: #fff;
+      border: 1px solid rgba(209, 213, 219, 0.9);
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.88);
       color: #1f2937;
+      outline: none;
+    }
+    input[type="text"]:focus, select:focus {
+      border-color: #16a34a;
+      background: #ffffff;
     }
     .summary {
       font-size: 13px;
-      color: #6b7280;
-      margin: 8px 2px 12px;
+      font-weight: 700;
+      color: #0f172a;
+      margin: 10px 4px 12px;
+      text-shadow: 0 1px 4px rgba(255, 255, 255, 0.95), 0 0 8px rgba(255, 255, 255, 0.9);
     }
     .record-card {
-      background: #fff;
-      border: 1px solid #e5e7eb;
-      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.68);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.78);
+      border-radius: 18px;
       padding: 15px;
-      margin-bottom: 12px;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+      margin-bottom: 14px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
     }
     .record-head {
       display: flex;
@@ -94,57 +116,60 @@
       flex-wrap: wrap;
       gap: 6px;
       padding-bottom: 10px;
-      border-bottom: 1px solid #f3f4f6;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.8);
       margin-bottom: 12px;
     }
     .record-date {
-      font-size: 15px;
-      font-weight: 700;
-      color: #111827;
+      font-size: 15.5px;
+      font-weight: 800;
+      color: #0f172a;
     }
     .record-time {
       font-size: 13px;
-      color: #6b7280;
+      color: #475569;
       margin-left: 6px;
-      font-weight: 400;
+      font-weight: 500;
     }
     .record-name {
       font-size: 13px;
-      font-weight: 600;
-      color: #1f2937;
-      background: #f3f4f6;
-      padding: 4px 10px;
+      font-weight: 700;
+      color: #1e293b;
+      background: rgba(241, 245, 249, 0.9);
+      border: 1px solid rgba(226, 232, 240, 0.9);
+      padding: 4px 12px;
       border-radius: 999px;
     }
     .section {
-      border-radius: 10px;
-      padding: 10px 12px;
+      border-radius: 14px;
+      padding: 11px 12px;
       margin-bottom: 10px;
-      border: 1px solid #e5e7eb;
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
     }
     .section:last-child {
       margin-bottom: 0;
     }
     .section-male {
-      background: #f0f9ff;
-      border-color: #bae6fd;
+      background: rgba(224, 242, 254, 0.62);
+      border-color: rgba(125, 211, 252, 0.75);
     }
     .section-female {
-      background: #fdf2f8;
-      border-color: #fbcfe8;
+      background: rgba(252, 231, 243, 0.62);
+      border-color: rgba(249, 168, 212, 0.75);
     }
     .section-repair {
-      background: #fff7ed;
-      border-color: #fed7aa;
+      background: rgba(255, 237, 213, 0.65);
+      border-color: rgba(253, 186, 116, 0.8);
     }
     .section-note {
-      background: #f9fafb;
-      border-color: #e5e7eb;
+      background: rgba(248, 250, 252, 0.72);
+      border-color: rgba(226, 232, 240, 0.85);
     }
     .section-title {
-      font-size: 13px;
-      font-weight: 700;
-      margin-bottom: 6px;
+      font-size: 13.5px;
+      font-weight: 800;
+      margin-bottom: 8px;
       color: #374151;
     }
     .section-male .section-title { color: #0369a1; }
@@ -154,40 +179,49 @@
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
-      margin-bottom: 8px;
+      margin-bottom: 9px;
     }
     .tag {
       font-size: 12px;
-      padding: 3px 8px;
-      border-radius: 6px;
-      background: #fff;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.9);
       border: 1px solid #d1d5db;
-      color: #374151;
+      color: #1f2937;
     }
-    .section-male .tag { border-color: #7dd3fc; color: #0c4a6e; }
-    .section-female .tag { border-color: #f9a8d4; color: #831843; }
+    .section-male .tag { border-color: rgba(125, 211, 252, 0.9); color: #0c4a6e; }
+    .section-female .tag { border-color: rgba(249, 168, 212, 0.9); color: #831843; }
     .links {
       display: flex;
-      flex-wrap: wrap;
+      flex-direction: column;
       gap: 6px;
     }
     .photo-link {
-      display: inline-block;
-      font-size: 12.5px;
-      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      font-size: 13px;
+      font-weight: 700;
       text-decoration: none;
-      padding: 5px 10px;
-      border-radius: 7px;
-      background: #fff;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.92);
       color: #111827;
       border: 1px solid #d1d5db;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+    .photo-link:active {
+      transform: scale(0.98);
     }
     .section-male .photo-link { color: #0284c7; border-color: #7dd3fc; }
     .section-female .photo-link { color: #db2777; border-color: #f9a8d4; }
     .section-repair .photo-link { color: #ea580c; border-color: #fdba74; }
     .note-text {
       font-size: 13.5px;
-      color: #374151;
+      color: #1f2937;
       white-space: pre-line;
       line-height: 1.5;
     }
@@ -195,37 +229,42 @@
       text-align: center;
       padding: 28px 16px;
       font-size: 14px;
-      color: #6b7280;
-      background: #fff;
-      border: 1px solid #e5e7eb;
-      border-radius: 14px;
+      font-weight: 600;
+      color: #334155;
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      border-radius: 16px;
     }
-    .error { color: #b91c1c; border-color: #fecaca; background: #fef2f2; }
+    .error { color: #b91c1c; border-color: #fecaca; background: rgba(254, 242, 242, 0.88); }
   </style>
 </head>
 <body>
-  <div class="header">
-    <div class="header-meta">
-      <span>崑山科技大學</span>
-      <span class="org-badge">總務處</span>
+  <div class="container">
+    <div class="header">
+      <div class="header-meta">
+        <span>崑山科技大學</span>
+        <span class="org-badge">總務處</span>
+      </div>
+      <div class="header-top">
+        <h1>祈禱室清潔與設備檢修紀錄</h1>
+        <button type="button" class="btn-refresh" id="refreshBtn">↻ 重新整理</button>
+      </div>
+      <div class="filters">
+        <input type="text" id="searchInput" placeholder="搜尋姓名、日期或備註..." />
+        <select id="typeFilter">
+          <option value="all">全部類別</option>
+          <option value="male">男祈禱室</option>
+          <option value="female">女祈禱室</option>
+          <option value="repair">設備檢修</option>
+        </select>
+      </div>
     </div>
-    <div class="header-top">
-      <h1>祈禱室清潔與設備檢修紀錄</h1>
-      <button type="button" class="btn-refresh" id="refreshBtn">重新整理</button>
-    </div>
-    <div class="filters">
-      <input type="text" id="searchInput" placeholder="搜尋姓名、日期或備註..." />
-      <select id="typeFilter">
-        <option value="all">全部類別</option>
-        <option value="male">男祈禱室</option>
-        <option value="female">女祈禱室</option>
-        <option value="repair">設備檢修</option>
-      </select>
-    </div>
-  </div>
 
-  <div class="summary" id="summaryText"></div>
-  <div id="listContainer"><div class="loading">正在載入紀錄...</div></div>
+    <div class="summary" id="summaryText"></div>
+    <div id="listContainer"><div class="loading">正在載入紀錄...</div></div>
+  </div>
 
   <script>
     const GAS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbzI_55D28bG0QPD6CbkfBobVEtuaNc1NhHTGO7NFzTrDJpmK3QiU0DWN2qJRgBuBhoHrA/exec';
