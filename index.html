@@ -16,14 +16,21 @@
       justify-content: center;
       padding: 16px 14px 28px;
       color: #1f2937;
-      background: url('./bg-prayer.jpg') center center / cover no-repeat fixed;
-      transition: background-image 0.35s ease-in-out;
+      background-color: #e5e7eb;
     }
-    body.bg-clean {
-      background-image: url('./bg-clean.jpg');
+    .bg-layer {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: -1;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      pointer-events: none;
     }
-    body.bg-repair {
-      background-image: url('./bg-repair.jpg');
+    .bg-layer.active {
+      opacity: 1;
     }
     .card {
       width: 100%;
@@ -252,6 +259,10 @@
   </style>
 </head>
 <body>
+  <img id="bgPrayer" class="bg-layer active" src="./bg-prayer.jpg" alt="" />
+  <img id="bgClean" class="bg-layer" src="./bg-clean.jpg" alt="" />
+  <img id="bgRepair" class="bg-layer" src="./bg-repair.jpg" alt="" />
+
   <div class="card">
     <div class="header-meta">
       <span>崑山科技大學</span>
@@ -372,11 +383,16 @@
     }
 
     function updateBackground(roomType) {
-      document.body.classList.remove('bg-clean', 'bg-repair');
+      document.getElementById('bgPrayer').classList.remove('active');
+      document.getElementById('bgClean').classList.remove('active');
+      document.getElementById('bgRepair').classList.remove('active');
+
       if (roomType === '設備檢修') {
-        document.body.classList.add('bg-repair');
+        document.getElementById('bgRepair').classList.add('active');
       } else if (roomType === '男祈禱室' || roomType === '女祈禱室') {
-        document.body.classList.add('bg-clean');
+        document.getElementById('bgClean').classList.add('active');
+      } else {
+        document.getElementById('bgPrayer').classList.add('active');
       }
     }
 
